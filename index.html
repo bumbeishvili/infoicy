@@ -118,41 +118,46 @@ description: Free web tools and games that open in your browser, such as an invo
             list-style: none;
         }
 
-        /* The link of the name covers the whole tile, so a click on the picture opens the tool too. */
+        /* The name and the description lie over the lower part of the picture. */
         .tool {
             position: relative;
-            padding: 26px 26px 20px;
+            display: grid;
+            padding: 26px;
             border-radius: 8px;
             background: var(--ice);
         }
 
-        .picture {
-            position: relative;
-            overflow: hidden;
+        .tool img,
+        .info {
+            grid-area: 1 / 1;
             border-radius: 8px;
         }
 
-        .picture img {
+        .tool img {
             display: block;
             width: 100%;
             height: auto;
         }
 
-        /* The description shows when the mouse is over the tile, or when the keyboard reaches its link. */
-        .description {
-            position: absolute;
-            inset: auto 0 0;
-            margin: 0;
-            padding: 12px 16px;
+        /* They show when the mouse is over the tile, or when the keyboard reaches its link. */
+        .info {
+            align-self: end;
+            padding: 14px 16px;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
             background: var(--ink);
             color: #fff;
             opacity: 0;
             transition: opacity 0.15s;
         }
 
-        .tool:hover .description,
-        .tool:focus-within .description {
+        .tool:hover .info,
+        .tool:focus-within .info {
             opacity: 1;
+        }
+
+        .info p {
+            margin: 4px 0 0;
         }
 
         .name {
@@ -160,7 +165,6 @@ description: Free web tools and games that open in your browser, such as an invo
             flex-wrap: wrap;
             align-items: center;
             gap: 4px 10px;
-            margin-top: 16px;
         }
 
         .tool h3 {
@@ -190,21 +194,11 @@ description: Free web tools and games that open in your browser, such as an invo
             text-decoration: none;
         }
 
+        /* The link of the name covers the whole tile, so a click on the picture opens the tool. */
         .tool h3 a::after {
             content: '';
             position: absolute;
             inset: 0;
-        }
-
-        .tool:hover h3 a {
-            color: var(--link);
-            text-decoration: underline;
-        }
-
-        .visitors {
-            margin: 4px 0 0;
-            font-size: 0.9375rem;
-            font-weight: 500;
         }
 
         .older {
@@ -214,16 +208,31 @@ description: Free web tools and games that open in your browser, such as an invo
             font-size: 0.9375rem;
         }
 
-        .older:hover {
-            color: var(--link);
-        }
-
         footer p {
             margin: 0 0 8px;
         }
 
         footer {
             color: var(--muted);
+        }
+
+        /* A finger cannot hover, so on a touch screen the name stands below the picture. */
+        @media (hover: none) {
+            .tool {
+                align-content: start;
+            }
+
+            .info {
+                grid-area: auto;
+                padding: 10px 0 0;
+                background: none;
+                color: inherit;
+                opacity: 1;
+            }
+
+            .description {
+                display: none;
+            }
         }
 
         @media (max-width: 1000px) {
@@ -254,12 +263,9 @@ description: Free web tools and games that open in your browser, such as an invo
             }
 
             .tool {
-                padding: 10px 10px 12px;
+                padding: 10px;
             }
 
-            .name {
-                margin-top: 10px;
-            }
 
             .tool h3 {
                 font-size: 1rem;
@@ -289,26 +295,26 @@ description: Free web tools and games that open in your browser, such as an invo
                     {% assign site_name = tool.url | remove: "https://" %}
                     {% assign visitors = site.data.visitors[site_name] %}
                     <li class="tool">
-                        <div class="picture">
-                            <img src="/images/{{ tool.image }}" alt="" width="800" height="500">
+                        <img src="/images/{{ tool.image }}" alt="" width="800" height="500">
+                        <div class="info">
+                            <div class="name">
+                                <h3><a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">{{ tool.name }}</a></h3>
+                                {% if tool.works %}
+                                <span class="tag works">Works</span>
+                                {% else %}
+                                <span class="tag broken">Not working</span>
+                                {% endif %}
+                                {% if tool.older_version %}
+                                <a href="{{ tool.older_version }}" class="older" target="_blank" rel="noopener noreferrer">Older version</a>
+                                {% endif %}
+                            </div>
                             {% if tool.text %}
                             <p class="description">{{ tool.text }}</p>
                             {% endif %}
-                        </div>
-                        <div class="name">
-                            <h3><a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">{{ tool.name }}</a></h3>
-                            {% if tool.works %}
-                            <span class="tag works">Works</span>
-                            {% else %}
-                            <span class="tag broken">Not working</span>
-                            {% endif %}
-                            {% if tool.older_version %}
-                            <a href="{{ tool.older_version }}" class="older" target="_blank" rel="noopener noreferrer">Older version</a>
+                            {% if visitors %}
+                            <p>{{ visitors }} {% if visitors == "1" %}visitor{% else %}visitors{% endif %}</p>
                             {% endif %}
                         </div>
-                        {% if visitors %}
-                        <p class="visitors">{{ visitors }} {% if visitors == "1" %}visitor{% else %}visitors{% endif %}</p>
-                        {% endif %}
                     </li>
                     {% endfor %}
                 </ul>
