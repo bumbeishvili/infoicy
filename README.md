@@ -17,7 +17,8 @@ Each tool can show how many people visited it. The numbers come from Google Anal
 - `.github/workflows/visitors.yml` runs once a day. It writes the numbers to `_data/visitors.json` and publishes the page.
 - `scripts/update-visitors.mjs` reads every Analytics property that the service account can see.
 - The secret `GOOGLE_ANALYTICS_KEY` of this repo holds the JSON key of that service account. Its email needs the Viewer role in Google Analytics.
-- A tool without a number shows none. These sites have no counter yet: HDR Merger, Green Diamond, Model Trainer, crossfilter-charts, Math Worksheet and Investment Calculator.
+- A tool without a number shows none. HDR Merger, Green Diamond, Model Trainer, crossfilter-charts, Math Worksheet and Investment Calculator have a counter since 30 December 2026, so their numbers start on that day.
+- A new tool needs the same Google Analytics tag in its page. `index.html` of the Timer repo has an example.
 
 The workflow is off until the secret exists. To turn it on, run `gh workflow enable visitors.yml` and then `gh workflow run visitors.yml`.
 
