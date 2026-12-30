@@ -1,0 +1,94 @@
+# The tools on the first page, in the order of the page.
+# To add a tool, copy an entry, change it, and put a picture of 800 x 500 pixels into images/.
+# `works` sets the tag next to the name: "Works" or "Not working".
+
+- title: For work
+  tools:
+    - name: Invoicelet
+      url: https://invoicelet.com
+      works: true
+      image: invoicelet.webp
+      text: Write an invoice and download it as a PDF.
+      older_version: https://invoice.infoicy.com
+    - name: Map Creator
+      url: https://insert-map.infoicy.com
+      works: true
+      image: insert-map.webp
+      text: Mark places and areas on a map, then copy the code into your website.
+    - name: HDR Merger
+      url: https://hdr.infoicy.com
+      works: true
+      image: hdr.webp
+      text: Merges Sony ARW photos with different exposures into one photo of a room.
+    - name: crossfilter-charts
+      url: https://crossfilter-charts.infoicy.com
+      works: true
+      image: crossfilter-charts.webp
+      text: A JavaScript library of charts. A click on one chart filters the others.
+    - name: Crowd Counter
+      url: https://crowdcounter.infoicy.com
+      works: false
+      image: crowdcounter.webp
+      text: Counts the people in a photo that you choose.
+
+- title: Games
+  tools:
+    - name: Camera Games
+      url: https://hemi.infoicy.com
+      works: true
+      image: hemi.webp
+      text: Games for children, played by moving in front of a webcam.
+    - name: Green Diamond
+      url: https://diamond.infoicy.com
+      works: true
+      image: diamond.webp
+      text: A zombie game set in a residential complex in Dighomi, Tbilisi.
+
+- title: Learning
+  tools:
+    - name: Model Trainer
+      url: https://model-trainer.infoicy.com
+      works: true
+      image: model-trainer.webp
+      text: Train a small picture model on your photos, or test a ready one.
+    - name: Math Worksheet
+      url: https://math.infoicy.com
+      works: true
+      image: math.webp
+      text: Addition and subtraction, written in Georgian words.
+    - name: Teaching Assistant
+      url: https://speaking.infoicy.com
+      works: false
+      image: speaking.webp
+      text: An AI teacher for questions that you ask with your voice.
+
+- title: Money
+  tools:
+    - name: Investment Calculator
+      url: https://investment.infoicy.com
+      works: true
+      image: investment.webp
+      text: Shows how a deposit and monthly savings can grow over the years.
+    - name: Stock Analysis
+      url: https://stock.infoicy.com
+      works: false
+      image: stock.webp
+      text: Price charts and indicators for one stock at a time.
+
+- title: Time and travel
+  tools:
+    - name: Timer
+      url: https://timer.infoicy.com
+      works: true
+      image: timer.webp
+      text: A countdown timer. Drag the digits to set the time.
+    - name: Stopwatch
+      url: https://stopwatch.infoicy.com
+      works: true
+      image: stopwatch.webp
+      text: Measures time with start, stop and reset.
+    - name: Travel Assistant
+      url: https://travel.infoicy.com
+      works: false
+      image: travel.webp
+      text: A map with city guides and an AI assistant for trip plans.
