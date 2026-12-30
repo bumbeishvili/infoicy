@@ -1,5 +1,5 @@
 ---
-title: Infoicy, small web tools and games
+title: Infoicy, small free tools
 description: Free web tools and games that open in your browser, such as an invoice generator, a map creator, an HDR photo merger and webcam games.
 ---
 <!DOCTYPE html>
@@ -42,13 +42,12 @@ description: Free web tools and games that open in your browser, such as an invo
             --ice: #edf3f6;
             --ink: #14293a;
             --muted: #4a6172;
-            --line: #c9d8e1;
             --link: #0a5f8a;
         }
 
         body {
             margin: 0;
-            background: var(--ice);
+            background: #fff;
             color: var(--ink);
             font-family: 'Schibsted Grotesk', system-ui, sans-serif;
             line-height: 1.45;
@@ -66,7 +65,7 @@ description: Free web tools and games that open in your browser, such as an invo
         }
 
         .page {
-            max-width: 1240px;
+            max-width: 1376px;
             margin: 0 auto;
             padding: 0 32px 64px;
         }
@@ -92,7 +91,7 @@ description: Free web tools and games that open in your browser, such as an invo
         }
 
         h1 {
-            margin: 40px 0 8px;
+            margin: 40px 0 48px;
             font-size: clamp(2.125rem, 5vw, 3.5rem);
             font-weight: 700;
             line-height: 1.05;
@@ -100,51 +99,60 @@ description: Free web tools and games that open in your browser, such as an invo
             text-wrap: balance;
         }
 
-        .intro {
-            margin: 0 0 48px;
-            color: var(--muted);
-            font-size: 1.125rem;
-        }
-
         .group {
-            display: grid;
-            grid-template-columns: 168px 1fr;
-            gap: 24px;
-            padding: 28px 0 44px;
-            border-top: 1px solid var(--line);
+            margin-bottom: 56px;
         }
 
         .group h2 {
-            margin: 0;
-            font-size: 1.125rem;
+            margin: 0 0 20px;
+            font-size: 1.25rem;
             font-weight: 700;
         }
 
         .tools {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 36px 24px;
+            gap: 26px;
             margin: 0;
             padding: 0;
             list-style: none;
         }
 
-        /* The link of the name covers the whole tool, so a click on the picture or the text opens it too. */
+        /* The link of the name covers the whole tile, so a click on the picture opens the tool too. */
         .tool {
             position: relative;
+            padding: 26px 26px 20px;
+            border-radius: 8px;
+            background: var(--ice);
         }
 
-        .tool img {
+        .picture {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .picture img {
             display: block;
             width: 100%;
             height: auto;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            transition: border-color 0.15s;
         }
 
-        .tool:hover img {
-            border-color: var(--link);
+        /* The description shows when the mouse is over the tile, or when the keyboard reaches its link. */
+        .description {
+            position: absolute;
+            inset: auto 0 0;
+            margin: 0;
+            padding: 12px 16px;
+            background: var(--ink);
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .tool:hover .description,
+        .tool:focus-within .description {
+            opacity: 1;
         }
 
         .name {
@@ -152,7 +160,7 @@ description: Free web tools and games that open in your browser, such as an invo
             flex-wrap: wrap;
             align-items: center;
             gap: 4px 10px;
-            margin: 14px 0 4px;
+            margin-top: 16px;
         }
 
         .tool h3 {
@@ -193,23 +201,16 @@ description: Free web tools and games that open in your browser, such as an invo
             text-decoration: underline;
         }
 
-        .tool p {
-            margin: 0;
-            color: var(--muted);
-        }
-
-        .tool .visitors {
-            margin-top: 4px;
-            color: var(--ink);
+        .visitors {
+            margin: 4px 0 0;
             font-size: 0.9375rem;
             font-weight: 500;
         }
 
-        .tool .older {
+        .older {
             position: relative;
             z-index: 1;
-            display: inline-block;
-            padding: 6px 0;
+            margin-left: auto;
             font-size: 0.9375rem;
         }
 
@@ -222,25 +223,18 @@ description: Free web tools and games that open in your browser, such as an invo
         }
 
         footer {
-            padding-top: 24px;
-            border-top: 1px solid var(--line);
             color: var(--muted);
         }
 
         @media (max-width: 1000px) {
-            .group {
-                grid-template-columns: 1fr;
-            }
-
             .tools {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* On a phone, the picture stands next to the text, so more tools fit on one screen. */
         @media (max-width: 640px) {
             .page {
-                padding: 0 20px 40px;
+                padding: 0 16px 40px;
             }
 
             .top {
@@ -248,41 +242,31 @@ description: Free web tools and games that open in your browser, such as an invo
             }
 
             h1 {
-                margin-top: 20px;
-            }
-
-            .intro {
-                margin-bottom: 28px;
-                font-size: 1rem;
+                margin: 20px 0 28px;
             }
 
             .group {
-                gap: 16px;
-                padding: 20px 0 28px;
+                margin-bottom: 36px;
             }
 
             .tools {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 12px;
             }
 
             .tool {
-                display: grid;
-                grid-template-columns: 128px 1fr;
-                gap: 14px;
-                align-items: start;
+                padding: 10px 10px 12px;
             }
 
             .name {
-                margin-top: 0;
+                margin-top: 10px;
             }
 
             .tool h3 {
-                font-size: 1.0625rem;
+                font-size: 1rem;
             }
 
-            .tool p {
-                font-size: 0.9375rem;
+            .older {
+                margin-left: 0;
             }
         }
     </style>
@@ -295,8 +279,7 @@ description: Free web tools and games that open in your browser, such as an invo
         </header>
 
         <main>
-            <h1>Small web tools and games</h1>
-            <p class="intro">They are free, and you do not need an account.</p>
+            <h1>Small free tools</h1>
 
             {% for group in site.data.tools %}
             <section class="group">
@@ -306,24 +289,26 @@ description: Free web tools and games that open in your browser, such as an invo
                     {% assign site_name = tool.url | remove: "https://" %}
                     {% assign visitors = site.data.visitors[site_name] %}
                     <li class="tool">
-                        <img src="/images/{{ tool.image }}" alt="" width="800" height="500">
-                        <div>
-                            <div class="name">
-                                <h3><a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">{{ tool.name }}</a></h3>
-                                {% if tool.works %}
-                                <span class="tag works">Works</span>
-                                {% else %}
-                                <span class="tag broken">Not working</span>
-                                {% endif %}
-                            </div>
-                            <p>{{ tool.text }}</p>
-                            {% if visitors %}
-                            <p class="visitors">{{ visitors }} {% if visitors == "1" %}visitor{% else %}visitors{% endif %}</p>
+                        <div class="picture">
+                            <img src="/images/{{ tool.image }}" alt="" width="800" height="500">
+                            {% if tool.text %}
+                            <p class="description">{{ tool.text }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="name">
+                            <h3><a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">{{ tool.name }}</a></h3>
+                            {% if tool.works %}
+                            <span class="tag works">Works</span>
+                            {% else %}
+                            <span class="tag broken">Not working</span>
                             {% endif %}
                             {% if tool.older_version %}
                             <a href="{{ tool.older_version }}" class="older" target="_blank" rel="noopener noreferrer">Older version</a>
                             {% endif %}
                         </div>
+                        {% if visitors %}
+                        <p class="visitors">{{ visitors }} {% if visitors == "1" %}visitor{% else %}visitors{% endif %}</p>
+                        {% endif %}
                     </li>
                     {% endfor %}
                 </ul>

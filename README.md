@@ -4,7 +4,7 @@ The first page of https://infoicy.com, with links to the tools on its subdomains
 
 ## Add or change a tool
 
-1. Edit `_data/tools.yml`. The tools stand under the year of their first version, and the newest is first. Each tool has a name, an address, a picture and one sentence. `works: true` shows the tag "Works", and `works: false` shows "Not working".
+1. Edit `_data/tools.yml`. The tools stand under the year of their first version, and the newest is first. Each tool has a name, an address, a picture and, if the name does not say it all, one short line. `works: true` shows the tag "Works", and `works: false` shows "Not working".
 2. Put a picture of 800 x 500 pixels into `images/`.
 3. Push to `main`. GitHub Pages builds the page with Jekyll and publishes it.
 
@@ -17,7 +17,7 @@ Each tool can show how many people visited it. The numbers come from Google Anal
 - `.github/workflows/visitors.yml` runs once a day. It writes the numbers to `_data/visitors.json` and publishes the page.
 - `scripts/update-visitors.mjs` reads every Analytics property that the service account can see.
 - The secret `GOOGLE_ANALYTICS_KEY` of this repo holds the JSON key of that service account. Its email needs the Viewer role in Google Analytics.
-- A tool without a number shows none. HDR Merger, Green Diamond, Model Trainer, crossfilter-charts, Math Worksheet and Investment Calculator have a counter since 30 December 2026, so their numbers start on that day.
+- A tool without a number shows none. Fuji, HDR Merger, Green Diamond, Model Trainer, crossfilter-charts, Math Worksheet and Investment Calculator have a counter since 30 December 2026, so their numbers start on that day.
 - A new tool needs the same Google Analytics tag in its page. `index.html` of the Timer repo has an example.
 
 The workflow is off until the secret exists. To turn it on, run `gh workflow enable visitors.yml` and then `gh workflow run visitors.yml`.

@@ -1,39 +1,45 @@
 # The tools on the first page. Each tool stands under the year of its first version, and the newest is first.
 # To add a tool, copy an entry, change it, and put a picture of 800 x 500 pixels into images/.
 # `works` sets the tag next to the name: "Works" or "Not working".
+# `text` is one short line. Leave it out when the name says it all.
 
 - year: 2026
   tools:
+    - name: Fuji
+      url: https://fuji.infoicy.com
+      works: true
+      image: fuji.webp
+      text: Warm colors for Sony raw photos.
     - name: Model Trainer
       url: https://model-trainer.infoicy.com
       works: true
       image: model-trainer.webp
-      text: Train a small picture model on your photos, or test a ready one.
+      text: Train a model on your photos.
     - name: crossfilter-charts
       url: https://crossfilter-charts.infoicy.com
       works: true
       image: crossfilter-charts.webp
-      text: A JavaScript library of charts. A click on one chart filters the others.
+      text: JavaScript charts that filter each other.
     - name: Camera Games
       url: https://hemi.infoicy.com
       works: true
       image: hemi.webp
-      text: Games for children, played by moving in front of a webcam.
+      text: Webcam games for children.
     - name: HDR Merger
       url: https://hdr.infoicy.com
       works: true
       image: hdr.webp
-      text: Merges Sony ARW photos with different exposures into one photo of a room.
+      text: Merges photos with different exposures.
     - name: Green Diamond
       url: https://diamond.infoicy.com
       works: true
       image: diamond.webp
-      text: A zombie game set in a residential complex in Dighomi, Tbilisi.
+      text: A zombie game in Tbilisi.
     - name: Invoicelet
       url: https://invoicelet.infoicy.com
       works: true
       image: invoicelet.webp
-      text: Write an invoice and download it as a PDF.
+      text: Makes PDF invoices.
       older_version: https://invoice.infoicy.com
 
 - year: 2025
@@ -42,47 +48,45 @@
       url: https://wordobject.infoicy.com
       works: true
       image: wordobject.webp
-      text: Children match words with pictures. It has 39 languages.
+      text: Match words with pictures.
     - name: Math Worksheet
       url: https://math.infoicy.com
       works: true
       image: math.webp
-      text: Addition and subtraction, written in Georgian words.
+      text: Math exercises in Georgian words.
     - name: Investment Calculator
       url: https://investment.infoicy.com
       works: true
       image: investment.webp
-      text: Shows how a deposit and monthly savings can grow over the years.
+      text: Shows how savings can grow.
     - name: Timer
       url: https://timer.infoicy.com
       works: true
       image: timer.webp
-      text: A countdown timer. Drag the digits to set the time.
     - name: Stock Analysis
       url: https://stock.infoicy.com
       works: false
       image: stock.webp
-      text: Price charts and indicators for one stock at a time.
+      text: Price charts for stocks.
     - name: Stopwatch
       url: https://stopwatch.infoicy.com
       works: true
       image: stopwatch.webp
-      text: Measures time with start, stop and reset.
     - name: Teaching Assistant
       url: https://speaking.infoicy.com
       works: false
       image: speaking.webp
-      text: An AI teacher for questions that you ask with your voice.
+      text: An AI teacher that you talk to.
     - name: Travel Assistant
       url: https://travel.infoicy.com
       works: false
       image: travel.webp
-      text: A map with city guides and an AI assistant for trip plans.
+      text: A city map with an AI guide.
     - name: Crowd Counter
       url: https://crowdcounter.infoicy.com
       works: false
       image: crowdcounter.webp
-      text: Estimates how many people are in a photo that you choose.
+      text: Estimates the people in a photo.
 
 - year: 2023
   tools:
@@ -90,4 +94,4 @@
       url: https://insert-map.infoicy.com
       works: true
       image: insert-map.webp
-      text: Mark places and areas on a map, then copy the code into your website.
+      text: Makes maps for your website.
