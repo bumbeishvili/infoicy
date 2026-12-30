@@ -198,6 +198,13 @@ description: Free web tools and games that open in your browser, such as an invo
             color: var(--muted);
         }
 
+        .tool .visitors {
+            margin-top: 4px;
+            color: var(--ink);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
         .tool .older {
             position: relative;
             z-index: 1;
@@ -208,6 +215,10 @@ description: Free web tools and games that open in your browser, such as an invo
 
         .older:hover {
             color: var(--link);
+        }
+
+        footer p {
+            margin: 0 0 8px;
         }
 
         footer {
@@ -292,6 +303,8 @@ description: Free web tools and games that open in your browser, such as an invo
                 <h2>{{ group.title }}</h2>
                 <ul class="tools">
                     {% for tool in group.tools %}
+                    {% assign site_name = tool.url | remove: "https://" %}
+                    {% assign visitors = site.data.visitors[site_name] %}
                     <li class="tool">
                         <img src="/images/{{ tool.image }}" alt="" width="800" height="500">
                         <div>
@@ -304,6 +317,9 @@ description: Free web tools and games that open in your browser, such as an invo
                                 {% endif %}
                             </div>
                             <p>{{ tool.text }}</p>
+                            {% if visitors %}
+                            <p class="visitors">{{ visitors }} {% if visitors == "1" %}visitor{% else %}visitors{% endif %}</p>
+                            {% endif %}
                             {% if tool.older_version %}
                             <a href="{{ tool.older_version }}" class="older" target="_blank" rel="noopener noreferrer">Older version</a>
                             {% endif %}
@@ -315,7 +331,12 @@ description: Free web tools and games that open in your browser, such as an invo
             {% endfor %}
         </main>
 
-        <footer>&copy; {{ site.time | date: "%Y" }} Infoicy</footer>
+        <footer>
+            {% if site.data.visitors %}
+            <p>Google Analytics counts the visitors. The numbers cover all days up to yesterday.</p>
+            {% endif %}
+            &copy; {{ site.time | date: "%Y" }} Infoicy
+        </footer>
     </div>
 </body>
 </html>

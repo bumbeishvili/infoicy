@@ -10,6 +10,17 @@ The first page of https://infoicy.com, with links to the tools on its subdomains
 
 `index.html` holds the layout and the styles. When the look of the page changes, `social-share.png` needs a new picture too. It shows when a person shares the link.
 
+## Visitor numbers
+
+Each tool can show how many people visited it. The numbers come from Google Analytics.
+
+- `.github/workflows/visitors.yml` runs once a day. It writes the numbers to `_data/visitors.json` and publishes the page.
+- `scripts/update-visitors.mjs` reads every Analytics property that the service account can see.
+- The secret `GOOGLE_ANALYTICS_KEY` of this repo holds the JSON key of that service account. Its email needs the Viewer role in Google Analytics.
+- A tool without a number shows none. These sites have no counter yet: HDR Merger, Green Diamond, Model Trainer, crossfilter-charts, Math Worksheet and Investment Calculator.
+
+The workflow is off until the secret exists. To turn it on, run `gh workflow enable visitors.yml` and then `gh workflow run visitors.yml`.
+
 ## Tools that do not work
 
 Seen on 30 December 2026:

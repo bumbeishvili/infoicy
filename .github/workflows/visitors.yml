@@ -1,0 +1,36 @@
+name: Update the visitor numbers
+
+on:
+  schedule:
+    - cron: '23 3 * * *' # once a day, at 7:23 in Tbilisi
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_ANALYTICS_KEY: ${{ secrets.GOOGLE_ANALYTICS_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask Google Analytics
+        run: node scripts/update-visitors.mjs
+
+      # A push from a workflow does not start a build of GitHub Pages, so the last command asks for one.
+      - name: Publish the new numbers
+        run: |
+          git add _data/visitors.json
+          if git diff --cached --quiet; then
+            echo "The numbers did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the visitor numbers"
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
